@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secret Content</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    .container {
+      width: 90%;
+      max-width: 400px;
+      padding: 20px;
+      border: 2px solid #000;
+      border-radius: 10px;
+      text-align: center;
+      background-color: #fff;
+    }
+    .shadowy {
+      opacity: 0.7;
+      background-color: #fff;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .input-field {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .links {
+      display: none;
+    }
+    .link-container {
+      position: relative;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 20px 10px 15px;
+      margin: 20px 0;
+      background-color: transparent;
+    }
+    .file-name-box {
+      border: 1px solid #000;
+      border-radius: 5px;
+      padding: 10px 15px;
+      background-color: #fff;
+      font-weight: bold;
+      display: inline-block;
+      margin: 0 auto 10px;
+    }
+    .size-box {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background-color: #d3d3d3;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+    .link-box {
+      margin-top: 10px;
+    }
+    .link-box a {
+      display: inline-block;
+      padding: 10px;
+      text-decoration: underline;
+      color: blue;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-decoration-skip-ink: none;
+      width: 100%;
+      max-width: 250px;
+    }
+    .link-box a:hover {
+      background-color: #f0f0f0;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #000;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #333;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 95%;
+      }
+      .input-field {
+        width: 90%;
+      }
+      .link-container {
+        text-align: center;
+        padding: 20px 10px 10px;
+      }
+      .size-box {
+        width: 45px;
+        height: 45px;
+        font-size: 11px;
+        top: -8px;
+        right: -8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="passwordSection" class="shadowy">
+      <h2>Enter Password To Unlock This Content</h2>
+      <input type="password" id="passwordInput" class="input-field" placeholder="Enter Password Here">
+      <button onclick="checkPassword()">Submit</button>
+      <p id="errorMessage" style="color: red; display: none;">Incorrect password!</p>
+    </div>
+
+    <div id="linksSection" class="links shadowy">
+      <h2>Your Content Link Is Below:</h2>
+
+      <!-- Standard File -->
+      <div class="link-container">
+        <div class="file-name-box">Standard File</div>
+        <div class="size-box">~30MB</div>
+        <div class="link-box">
+          <a id="standardLink" href="#" target="_blank">Loading...</a>
+        </div>
+      </div>
+
+      <!-- HQ File -->
+      <div class="link-container">
+        <div class="file-name-box">HQ File</div>
+        <div class="size-box">~60MB</div>
+        <div class="link-box">
+          <a id="hqLink" href="#" target="_blank">Loading...</a>
+        </div>
+      </div>
+
+      <!-- IMPORTANT Section -->
+      <div class="important-section" style="margin-top: 30px; text-align: left;">
+        <h3 style="margin-bottom: 5px;">IMPORTANT :</h3>
+        <p style="font-size: 14px; line-height: 1.5;">
+          These links contain Mega files, so if you are using a phone browser to download, you might want to make sure the <strong>"desktop site"</strong> checkbox in browser setting is checked; otherwise, you will run into a black screen issue and can't download the file.
+          Or you could install the 
+          <a href="https://play.google.com/store/apps/details?id=mega.privacy.android.app" target="_blank" style="color: blue; text-decoration: none;">Mega App</a> to download the file <strong>(No Login Required To Download Files On Mega)</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const encodedPassword = "c25vd2NoaWxk";
+    const encodedStandardLink = "aHR0cHM6Ly9saW5rbHkubGluay8yRUUzbw==";
+    const encodedHQLink = "aHR0cHM6Ly9saW5rbHkubGluay8yRUUzcg==";
+
+    function checkPassword() {
+      const passwordInput = document.getElementById('passwordInput').value;
+      const decodedPassword = atob(encodedPassword);
+      const linksSection = document.getElementById('linksSection');
+      const passwordSection = document.getElementById('passwordSection');
+      const errorMessage = document.getElementById('errorMessage');
+
+      if (passwordInput === decodedPassword) {
+        document.getElementById('standardLink').href = atob(encodedStandardLink);
+        document.getElementById('standardLink').textContent = atob(encodedStandardLink);
+        document.getElementById('hqLink').href = atob(encodedHQLink);
+        document.getElementById('hqLink').textContent = atob(encodedHQLink);
+
+        passwordSection.style.display = 'none';
+        linksSection.style.display = 'block';
+        errorMessage.style.display = 'none';
+      } else {
+        errorMessage.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
